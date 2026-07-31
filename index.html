@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Everything ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #f7f3f0;
+            color: #4a403a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: #fbf9f7;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* شاشة كلمة المرور */
+        #lock-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fbf9f7;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .envelope {
+            background: #f1e6df;
+            width: 90%;
+            max-width: 320px;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .envelope h3 {
+            font-size: 18px;
+            color: #d4a373;
+            margin-bottom: 10px;
+        }
+
+        .envelope h1 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .password-input {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #d4a373;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            margin-bottom: 15px;
+        }
+
+        .unlock-btn {
+            background: #c97c5d;
+            color: white;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .unlock-btn:hover {
+            background: #b56c4d;
+        }
+
+        /* محتوى الموقع الأساسي */
+        #main-content {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 80px;
+        }
+
+        .section {
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+
+        .message-box {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .timer-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            background: #fef7f5;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .time-block {
+            text-align: center;
+        }
+
+        .time-block span {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            color: #c97c5d;
+        }
+
+        .time-block label {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .gallery-img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+            max-height: 350px;
+            object-fit: cover;
+        }
+
+        /* مشغل الموسيقى الثابت في الأسفل */
+        .music-player {
+            position: fixed;
+            bottom: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 50;
+            width: 90%;
+            max-width: 380px;
+            justify-content: space-between;
+        }
+
+        .music-info {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .play-btn {
+            background: #c97c5d;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="lock-screen">
+            <div class="envelope">
+                <h3>LOVE</h3>
+                <h1>my everything ❤️</h1>
+                <p style="font-size: 13px; color: #777; margin-bottom: 15px;">اكتب كلمة السر (love)</p>
+                <input type="password" id="password-input" class="password-input" placeholder="+ password +">
+                <br>
+                <button class="unlock-button" onclick="checkPassword()">Unlock 🔓</button>
+            </div>
+        </div>
+
+        <div id="main-content">
+            <div class="section">
+                <p class="message-box">حبييت اعمل هدايا جديده وعايزين نمله صورنا بقا بس قبل اي حاجه عايز اعرف اني بحبك وربنا يخليكي ليا يقلبي ويلا بقا انبهري 🥰❤️</p>
+            </div>
+
+            <div class="section">
+                <h3 style="color: #c97c5d; margin-bottom: 10px;">بدايتنا ❤️ 03.10.2025</h3>
+                <div class="timer-container" id="counter">
+                    </div>
+                <p style="font-size: 13px; color: #e63946; margin-top: 10px;">كل ثانية بتعدي وأنتِ في قلبي</p>
+            </div>
+
+            <div class="section">
+                <p class="message-box">يوم ما قولتلك بحبك ❤️</p>
+                <p style="font-size: 12px; color: #888;">2026-04-23</p>
+                <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600" class="gallery-img" alt="Memory">
+            </div>
+
+            <div class="section">
+                <p class="message-box">بحبك أوي، ربنا يخليكي ليا، وعايزين بقا نمله صور كتير متنيسيش 😂❤️</p>
+            </div>
+        </div>
+
+        <div class="music-player" id="player-bar" style="display: none;">
+            <div class="music-info">♪ وأنت معايا</div>
+            <audio id="bg-audio" loop>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            </audio>
+            <button class="play-btn" id="play-pause-btn" onclick="toggleAudio()">▶</button>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('password-input').value;
+            if (pass.toLowerCase() === 'love') {
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'flex';
+                document.getElementById('player-bar').style.display = 'flex';
+                
+                // تشغيل الأغنية تلقائياً عند الدخول
+                const audio = document.getElementById('bg-audio');
+                audio.play().catch(e => console.log("Audio play blocked"));
+                document.getElementById('play-pause-btn').innerText = '⏸';
+            } else {
+                alert('كلمة السر غير صحيحة، جربي كلمة love ❤️');
+            }
+        }
+
+        function toggleAudio() {
+            const audio = document.getElementById('bg-audio');
+            const btn = document.getElementById('play-pause-btn');
+            if (audio.paused) {
+                audio.play();
+                btn.innerText = '⏸';
+            } else {
+                audio.pause();
+                btn.innerText = '▶';
+            }
+        }
+
+        // حساب العداد الزمني من تاريخ البداية (03-10-2025)
+        function updateTimer() {
+            const startDate = new Date('2025-10-03T00:00:00');
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('counter').innerHTML = `
+                <div class="time-block"><span>${days}</span><label>يوم</label></div>
+                <div class="time-block"><span>${hours}</span><label>ساعة</label></div>
+                <div class="time-block"><span>${minutes}</span><label>دقيقة</label></div>
+                <div class="time-block"><span>${seconds}</span><label>ثانية</label></div>
+            `;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
